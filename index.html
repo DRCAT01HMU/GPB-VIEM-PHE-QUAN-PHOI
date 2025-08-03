@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic Tĩnh: Giải Phẫu Bệnh Viêm Phế Quản Phổi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #0d1b2a; /* Deep Navy */
+            color: #e0e1dd; /* Platinum White */
+        }
+       .nav-button {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            position: relative;
+        }
+       .nav-button:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            display: block;
+            margin-top: 5px;
+            right: 0;
+            background: #ff6b6b; /* Coral Red Accent */
+            transition: width 0.3s ease;
+        }
+       .nav-button:hover:after,.nav-button.active:after {
+            width: 100%;
+            left: 0;
+            background: #ff6b6b;
+        }
+       .nav-button:hover,.nav-button.active {
+            color: #ff6b6b;
+        }
+       .card {
+            background-color: #1b263b; /* Darker Blue-Gray */
+            border: 1px solid #415a77; /* Steel Blue */
+            border-radius: 0.75rem;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+       .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(255 107 107 / 0.25);
+        }
+       .tab-button {
+            transition: all 0.3s ease;
+            color: #778da9; /* Slate Gray */
+        }
+       .tab-button.active {
+            background-color: #ff6b6b;
+            color: #0d1b2a;
+            border-radius: 9999px;
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+        }
+       .tab-content { display: none; }
+       .tab-content.active { display: block; }
+       .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+        }
+       .section-title {
+            color: #e0e1dd;
+            font-weight: 800;
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            border-bottom: 4px solid #ff6b6b;
+            padding-bottom: 0.75rem;
+            display: inline-block;
+            animation: title-glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes title-glow {
+            from { border-color: #ff6b6b; }
+            to { border-color: #f78a51; }
+        }
+       .animated-element {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+       .animated-element.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Static Card for Complications */
+        .static-info-card {
+            background-color: #1b263b;
+            border: 1px solid #415a77;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            height: 100%;
+        }
+
+        /* Charcot-Rindfleisch Nodule Diagram */
+       .nodule-diagram {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            margin: 2rem auto;
+        }
+       .nodule-layer {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.5s ease;
+        }
+       .layer-4 {
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(65,90,119,0.1) 0%, rgba(65,90,119,0.4) 100%);
+            color: #a7c957;
+        }
+       .layer-3 {
+            width: 75%; height: 75%;
+            background: radial-gradient(circle, rgba(255,186,8,0.2) 0%, rgba(255,186,8,0.5) 100%);
+            color: #ffba08;
+        }
+       .layer-2 {
+            width: 50%; height: 50%;
+            background: radial-gradient(circle, rgba(247,138,81,0.3) 0%, rgba(247,138,81,0.7) 100%);
+            color: #f78a51;
+        }
+       .layer-1 {
+            width: 25%; height: 25%;
+            background: #ff6b6b;
+            color: #0d1b2a;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(0.95); box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+            70% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 10px rgba(255, 107, 107, 0); }
+            100% { transform: translate(-50%, -50%) scale(0.95); box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+        }
+       .nodule-diagram:hover .layer-4 { transform: translate(-50%, -50%) scale(1.05); }
+       .nodule-diagram:hover .layer-3 { transform: translate(-50%, -50%) scale(1.1); }
+       .nodule-diagram:hover .layer-2 { transform: translate(-50%, -50%) scale(1.15); }
+       .nodule-diagram:hover .layer-1 { transform: translate(-50%, -50%) scale(1.2); }
+        
+        .prose {
+             color: #a9d6e5;
+        }
+        .prose h3 {
+            color: #ff6b6b;
+        }
+        .prose strong {
+            color: #e0e1dd;
+        }
+        .prose blockquote {
+            border-left-color: #ff6b6b;
+            color: #f78a51;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-[#0d1b2a]/80 backdrop-blur-lg shadow-lg shadow-black/20 sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-bold text-white">GPB Viêm Phế Quản Phổi</h1>
+                    <h4 class="text-xs font-light text-gray-400 mt-1">Dữ liệu được biên soạn bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các nguồn tham khảo Y Khoa uy tín</h4>
+                </div>
+                <nav class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#overview" class="nav-button px-3 py-2 rounded-md text-sm font-medium">Tổng Quan</a>
+                        <a href="#epidemiology" class="nav-button px-3 py-2 rounded-md text-sm font-medium">Dịch Tễ Học</a>
+                        <a href="#morphology" class="nav-button px-3 py-2 rounded-md text-sm font-medium">Hình Thái Học</a>
+                        <a href="#etiology" class="nav-button px-3 py-2 rounded-md text-sm font-medium">Tác Nhân</a>
+                        <a href="#complications" class="nav-button px-3 py-2 rounded-md text-sm font-medium">Biến Chứng</a>
+                        <a href="#ai-case" class="nav-button px-3 py-2 rounded-md text-sm font-medium">Ca Lâm Sàng</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16">
+        
+        <section id="overview" class="mb-24 scroll-mt-24">
+            <div class="animated-element">
+                <h2 class="section-title mb-6">Tổng Quan: Giải Mã Viêm Phế Quản Phổi</h2>
+                <p class="text-lg text-[#778da9] mb-8 max-w-4xl">
+                    Viêm phế quản phổi là một trận chiến diễn ra trong từng cụm phế nang, không phải trên toàn bộ mặt trận. Đặc điểm cốt lõi của nó là sự <strong class="text-[#e0e1dd]">không đồng đều</strong>: các ổ viêm nhỏ, lẻ tẻ, ở các giai đoạn khác nhau, xen kẽ với vùng phổi lành. Đây chính là chìa khóa để phân biệt nó với viêm phổi thùy - một cuộc tấn công đồng loạt và lan rộng.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="card p-6 animated-element" style="transition-delay: 0.2s;">
+                    <h3 class="text-2xl font-semibold mb-4 text-white">3 Đặc Điểm Vàng</h3>
+                    <ul class="space-y-4 list-inside">
+                        <li class="flex items-start"><span class="text-2xl text-[#ff6b6b] mr-3">🎯</span><div><strong class="font-semibold text-white">Khu Trú Thành Ổ:</strong> Các đảo viêm giữa biển phổi lành.</div></li>
+                        <li class="flex items-start"><span class="text-2xl text-[#ff6b6b] mr-3">🧬</span><div><strong class="font-semibold text-white">Tổn Thương Hỗn Hợp:</strong> Viêm cả đường thở (phế quản) và túi khí (phế nang).</div></li>
+                        <li class="flex items-start"><span class="text-2xl text-[#ff6b6b] mr-3">⏳</span><div><strong class="font-semibold text-white">Bất Đồng Thời Gian & Không Gian:</strong> Các ổ viêm mới, cũ, to, nhỏ tồn tại song song.</div></li>
+                    </ul>
+                </div>
+                <div class="card p-6 animated-element" style="transition-delay: 0.4s;">
+                    <h3 class="text-2xl font-semibold mb-4 text-center text-white">So Sánh Trực Quan</h3>
+                    <div class="flex justify-around items-start text-center">
+                        <div>
+                            <div class="w-32 h-40 bg-[#415a77]/30 border-2 border-[#415a77] rounded-lg flex flex-wrap p-2 gap-1 justify-center items-center mx-auto relative overflow-hidden">
+                                <div class="w-5 h-5 bg-[#ff6b6b] rounded-full animate-pulse"></div><div class="w-3 h-3 bg-[#f78a51] rounded-full"></div><div class="w-6 h-6 bg-[#ff6b6b] rounded-full"></div><div class="w-4 h-4 bg-[#f78a51] rounded-full animate-pulse"></div><div class="w-5 h-5 bg-[#ff6b6b] rounded-full"></div>
+                            </div>
+                            <p class="mt-2 font-semibold text-white">Viêm Phế Quản Phổi</p>
+                        </div>
+                        <div>
+                            <div class="w-32 h-40 bg-[#ff6b6b]/30 border-2 border-[#ff6b6b] rounded-lg flex justify-center items-center mx-auto"><div class="w-full h-1/2 bg-[#ff6b6b] self-start mt-2 rounded-sm"></div></div>
+                            <p class="mt-2 font-semibold text-white">Viêm Phổi Thùy</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="epidemiology" class="mb-24 scroll-mt-24">
+            <div class="animated-element">
+                <h2 class="section-title mb-6">Dịch Tễ Học: Bản Đồ Nguy Cơ</h2>
+                <p class="text-lg text-[#778da9] mb-8 max-w-4xl">
+                    Bệnh không lựa chọn ngẫu nhiên. Các thống kê tại Việt Nam vẽ nên một bức tranh rõ ràng về các nhóm nguy cơ cao nhất. Biểu đồ dưới đây lượng hóa các yếu tố rủi ro, cho thấy sự cộng hưởng nguy hiểm giữa cơ địa và môi trường.
+                </p>
+            </div>
+            <div class="card p-6 animated-element">
+                <h3 class="text-2xl font-semibold mb-4 text-center text-white">Phân Tích Các Yếu Tố Nguy Cơ Tử Vong</h3>
+                <div class="chart-container">
+                    <canvas id="epidemiologyChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="morphology" class="mb-24 scroll-mt-24">
+            <div class="animated-element">
+                <h2 class="section-title mb-6">Hình Thái Học: Dấu Vết Trên Phổi</h2>
+                <p class="text-lg text-[#778da9] mb-8 max-w-4xl">
+                    Từ hình ảnh đại thể loang lổ như một bức tranh trừu tượng đến cấu trúc vi thể phức tạp, mỗi dấu vết đều kể một câu chuyện về cuộc chiến đang diễn ra. Hãy khám phá hai bộ mặt của tổn thương.
+                </p>
+            </div>
+            <div class="mb-8 flex justify-center animated-element">
+                <div class="bg-[#0d1b2a] p-2 rounded-full shadow-inner shadow-black/30">
+                    <button class="tab-button py-2 px-6 font-semibold text-lg active" data-tab="gross">🔍 Đại Thể</button>
+                    <button class="tab-button py-2 px-6 font-semibold text-lg" data-tab="micro">🔬 Vi Thể</button>
+                </div>
+            </div>
+            <div id="gross" class="tab-content active animated-element">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card p-6 border-t-4 border-blue-400">
+                        <h3 class="text-xl font-bold mb-3 text-blue-300">Thể Ổ Rải Rác</h3>
+                        <p class="mb-4 text-[#778da9]">Các ổ viêm riêng lẻ, như những hòn đảo.</p>
+                        <ul class="space-y-2">
+                            <li><strong class="font-semibold text-white">Hình ảnh:</strong> Phổi sưng, màu loang lổ đỏ-vàng, các ổ viêm nổi gồ.</li>
+                            <li><strong class="font-semibold text-white">Cảm giác:</strong> Có những cục chắc găm trong nhu mô mềm.</li>
+                        </ul>
+                    </div>
+                    <div class="card p-6 border-t-4 border-purple-400">
+                        <h3 class="text-xl font-bold mb-3 text-purple-300">Thể Ổ Tập Trung (Giả Thùy)</h3>
+                        <p class="mb-4 text-[#778da9]">Các ổ viêm hợp nhất, chiếm cả một vùng rộng lớn.</p>
+                        <ul class="space-y-2">
+                            <li><strong class="font-semibold text-white">Hình ảnh:</strong> Phổi đông đặc, màu đỏ tím, dễ nhầm với viêm phổi thùy.</li>
+                            <li><strong class="font-semibold text-white">Đặc điểm:</strong> Nhìn kỹ vẫn thấy tính chất loang lổ không đồng nhất.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div id="micro" class="tab-content animated-element">
+                <div class="card p-6">
+                    <h3 class="text-2xl font-semibold mb-2 text-center text-white">Hạt Charcot-Rindfleisch: Tâm Bão Vi Thể</h3>
+                    <p class="text-center text-[#778da9] mb-6">(Tổn thương kinh điển của thể ổ rải rác)</p>
+                    <div class="nodule-diagram">
+                        <div class="nodule-layer layer-4"><p class="p-4 text-xs">Vùng 3: Viêm phế nang phù / Mô phổi lành</p></div>
+                        <div class="nodule-layer layer-3"><p class="p-3 text-xs">Vùng 2: Viêm phế nang long</p></div>
+                        <div class="nodule-layer layer-2"><p class="p-2 text-xs">Vùng 1: Viêm phế nang mủ/tơ huyết</p></div>
+                        <div class="nodule-layer layer-1"><p class="p-1 text-xs">Tâm: Phế quản Viêm Mủ</p></div>
+                    </div>
+                    <p class="text-center mt-8 text-[#778da9]">Cấu trúc này là bằng chứng cho thấy vi khuẩn tấn công từ đường thở, với tổn thương nặng nhất ở trung tâm và lan tỏa ra xung quanh theo các lớp sóng viêm.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="etiology" class="mb-24 scroll-mt-24">
+            <div class="animated-element">
+                <h2 class="section-title mb-6">Tác Nhân Gây Bệnh: Những Kẻ Tấn Công</h2>
+                <p class="text-lg text-[#778da9] mb-8 max-w-4xl">
+                    Không phải vi khuẩn nào cũng như nhau. Biểu đồ dưới đây vạch trần những "kẻ thủ ác" nguy hiểm nhất bằng cách so sánh sự hiện diện của chúng ở nhóm trẻ sống sót và tử vong. Sự chênh lệch này nói lên rất nhiều về độc lực và tiên lượng.
+                </p>
+            </div>
+            <div class="card p-6 animated-element">
+                <h3 class="text-2xl font-semibold mb-4 text-center text-white">So Sánh Tác Nhân Gây Bệnh</h3>
+                <div class="chart-container">
+                    <canvas id="etiologyChart"></canvas>
+                </div>
+                <div class="mt-8 bg-red-900/50 border-l-4 border-red-500 text-red-200 p-4 rounded-md">
+                    <p class="font-bold">Báo Động Đỏ: Kháng Kháng Sinh</p>
+                    <p>Tỷ lệ nhạy cảm trung bình chỉ là 20%. Đặc biệt, <strong class="text-white">Tụ cầu vàng</strong>, tác nhân nguy hiểm nhất, có tỷ lệ kháng thuốc vượt quá 80%.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="complications" class="mb-24 scroll-mt-24">
+            <div class="animated-element">
+                <h2 class="section-title mb-6">Biến Chứng & Lâm Sàng: Từ Giải Phẫu Bệnh Đến Giường Bệnh</h2>
+                <p class="text-lg text-[#778da9] mb-8 max-w-4xl">
+                    Khi cuộc chiến kéo dài, nó để lại những vết sẹo vĩnh viễn. Hãy khám phá các biến chứng nguy hiểm và hai kịch bản lâm sàng đối lập - một "lặng lẽ" chết người, một "ồn ào" gây nhầm lẫn.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="static-info-card animated-element" style="transition-delay: 0.2s;">
+                    <h4 class="font-bold text-2xl text-white mb-2">Áp xe hóa <span class="text-lg text-[#778da9]">(Abscess)</span></h4>
+                    <p class="text-sm">Vi khuẩn độc lực cao (nhất là Tụ cầu vàng) phá hủy mô phổi, tạo thành các ổ mủ. Nếu các ổ mủ này vỡ vào khoang màng phổi, chúng có thể gây ra biến chứng viêm màng phổi mủ cực kỳ nguy hiểm.</p>
+                </div>
+                <div class="static-info-card animated-element" style="transition-delay: 0.4s;">
+                    <h4 class="font-bold text-2xl text-white mb-2">Nhục hóa <span class="text-lg text-[#778da9]">(Carnification)</span></h4>
+                    <div class="prose prose-sm">
+                        <p><strong>Nhục hóa</strong> là một biến chứng "sửa chữa lỗi" của phổi sau một đợt viêm nặng, đặc biệt là khi có nhiều dịch rỉ viêm giàu tơ huyết (fibrin) không được dọn dẹp hiệu quả.</p>
+                        <p><strong>Cơ chế:</strong> Bình thường, hệ thống tiêu sợi huyết của cơ thể sẽ dọn dẹp mạng lưới tơ huyết này. Khi quá trình này thất bại, cơ thể xem mạng lưới tơ huyết như một "giàn giáo". Các nguyên bào sợi và mao mạch mới sẽ mọc vào bên trong, dần dần thay thế toàn bộ dịch viêm bằng mô liên kết non, rồi cuối cùng là mô sẹo (xơ).</p>
+                        <p><strong>Hậu quả:</strong> Vùng phổi bị nhục hóa trở thành một "vùng câm", mất chức năng trao đổi khí vĩnh viễn và làm giảm tính đàn hồi chung của toàn bộ lá phổi.</p>
+                    </div>
+                </div>
+                <div class="static-info-card animated-element" style="transition-delay: 0.6s;">
+                    <h4 class="font-bold text-2xl text-white mb-2">Giãn phế quản <span class="text-lg text-[#778da9]">(Bronchiectasis)</span></h4>
+                     <p class="text-sm">Tình trạng viêm nhiễm kéo dài phá hủy các cấu trúc đàn hồi và cơ trong thành phế quản, làm chúng giãn ra một cách không thể hồi phục. Điều này tạo ra các "túi chứa" ứ đọng dịch tiết, trở thành môi trường lý tưởng cho vi khuẩn phát triển, dẫn đến các đợt nhiễm trùng tái đi tái lại.</p>
+                </div>
+            </div>
+            <div class="mt-12 grid md:grid-cols-2 gap-8">
+                <div class="card p-6 bg-blue-900/30 border-l-4 border-blue-400 animated-element">
+                    <h4 class="font-bold text-lg text-blue-300">Thể Lặng Lẽ (ở trẻ suy kiệt)</h4>
+                    <p><strong>Lâm sàng:</strong> Không sốt, lờ đờ, nghe phổi "sạch".</p>
+                    <p><strong>Thực tế:</strong> Tổn thương phổi rất nặng nề.</p>
+                    <p class="font-semibold text-sm mt-2 text-blue-400">👉 Nguy hiểm vì bị bỏ sót chẩn đoán.</p>
+                </div>
+                <div class="card p-6 bg-red-900/30 border-l-4 border-red-400 animated-element">
+                    <h4 class="font-bold text-lg text-red-300">Thể Ồn Ào (ở trẻ khỏe mạnh)</h4>
+                    <p><strong>Lâm sàng:</strong> Sốt cao, co giật, dấu hiệu màng não.</p>
+                    <p><strong>Thực tế:</strong> Phản ứng toàn thân với độc tố vi khuẩn.</p>
+                    <p class="font-semibold text-sm mt-2 text-red-400">👉 Nguy hiểm vì chẩn đoán nhầm với viêm màng não.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="ai-case" class="scroll-mt-24">
+             <div class="animated-element text-center">
+                <h2 class="section-title mb-6">Ca Lâm Sàng Mẫu</h2>
+                <p class="text-lg text-[#778da9] mb-8 max-w-4xl mx-auto">
+                    Kiến thức sẽ trở nên sống động khi được áp dụng. Dưới đây là một kịch bản lâm sàng thực tế được tạo ra để bạn có thể thử thách khả năng chẩn đoán của mình.
+                </p>
+                <div class="card p-6 text-left min-h-[10rem] prose max-w-3xl mx-auto">
+                    <h3>Bệnh cảnh:</h3>
+                    <p>Một bé trai 8 tháng tuổi được mẹ đưa đến phòng cấp cứu vì lơ mơ, bỏ bú và thở rên rỉ từ sáng. Bé sống ở vùng nông thôn miền núi, đang trong đợt rét đậm.</p>
+                    <h3>Tiền sử:</h3>
+                    <p>Trẻ là con đầu lòng, đẻ đủ tháng nhưng bị suy dinh dưỡng độ II. Không được tiêm chủng đầy đủ.</p>
+                    <h3>Khám lâm sàng:</h3>
+                    <ul>
+                        <li>Trẻ lờ đờ, da tái nhợt.</li>
+                        <li>Nhiệt độ: 36.5°C (không sốt).</li>
+                        <li>Nhịp thở: 65 lần/phút, có co kéo lồng ngực nhẹ.</li>
+                        <li>Nghe phổi: Thông khí hai bên rất kém, gần như không nghe thấy ran.</li>
+                        <li>SpO2: 88% với khí trời.</li>
+                    </ul>
+                    <h3>Câu hỏi trắc nghiệm:</h3>
+                    <p>Với bệnh cảnh lâm sàng và yếu tố dịch tễ trên, chẩn đoán nào sau đây cần được nghĩ đến hàng đầu dù triệu chứng tại phổi rất nghèo nàn?</p>
+                    <ul>
+                        <li>A) Suy tim bẩm sinh.</li>
+                        <li>B) Viêm màng não mủ.</li>
+                        <li>C) Viêm phế quản phổi thể "lặng lẽ".</li>
+                        <li>D) Ngộ độc thức ăn.</li>
+                    </ul>
+                    <hr class="border-gray-600 my-4">
+                    <p><strong>Đáp án &amp; Giải thích:</strong></p>
+                    <p><strong>Đáp án đúng là C) Viêm phế quản phổi thể "lặng lẽ".</strong></p>
+                    <blockquote>
+                    <strong>Giải thích:</strong> Đây là một ca kinh điển của thể viêm phế quản phổi có triệu chứng nghèo nàn. Bệnh nhân có đầy đủ các yếu tố nguy cơ cao: trẻ dưới 1 tuổi, suy dinh dưỡng, và thời tiết lạnh. Sự vắng mặt của sốt và các triệu chứng ồn ào tại phổi (nghe phổi "sạch") trên một cơ địa suy kiệt không loại trừ được tổn thương phổi nặng nề. Thực tế, đây chính là biểu hiện của một phản ứng cơ thể quá yếu ớt. Tình trạng suy hô hấp (thở nhanh, SpO2 giảm) là dấu hiệu chỉ điểm quan trọng cho tổn thương thực thể tại phổi.
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#0d1b2a] border-t border-t-[#415a77] mt-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm text-[#778da9]">
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Chart.js Global Config
+            Chart.defaults.color = '#e0e1dd';
+            Chart.defaults.borderColor = '#415a77';
+
+            // Epidemiology Chart
+            const epidemiologyCtx = document.getElementById('epidemiologyChart').getContext('2d');
+            new Chart(epidemiologyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Trẻ < 1 tuổi', 'Suy dinh dưỡng', 'Thời tiết lạnh, ẩm', 'Gió mùa Đông Bắc'],
+                    datasets: [{
+                        label: 'Mức độ ảnh hưởng (tương đối)',
+                        data: [9, 7, 4, 9.5],
+                        backgroundColor: ['#3a86ff', '#8338ec', '#ff006e', '#ffbe0b'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: '#415a77' } },
+                        y: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Etiology Chart
+            const etiologyCtx = document.getElementById('etiologyChart').getContext('2d');
+            new Chart(etiologyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Tụ cầu vàng', 'Liên cầu dung huyết', 'Trực khuẩn đường ruột', 'Trực khuẩn mủ xanh'],
+                    datasets: [
+                        { label: 'Sống sót (%)', data: [39.02, 23.41, 2.92, 0], backgroundColor: '#3a86ff', borderWidth: 0 },
+                        { label: 'Tử vong (%)', data: [40.35, 6.85, 23.58, 9.13], backgroundColor: '#ff6b6b', borderWidth: 0 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top' } },
+                    scales: {
+                        y: { grid: { color: '#415a77' }, title: { display: true, text: 'Tỷ lệ (%)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Tab functionality
+            const tabs = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => item.classList.remove('active'));
+                    tab.classList.add('active');
+                    const target = tab.getAttribute('data-tab');
+                    tabContents.forEach(content => {
+                        content.classList.toggle('active', content.id === target);
+                    });
+                });
+            });
+
+            // Scroll Animation
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animated-element').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Active Nav Link on Scroll
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-button');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
